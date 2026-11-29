@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<h1>Customers</h1>
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th class="num">Points</th><th class="num">Codes redeemed</th><th>Joined</th></tr></thead>
+  <% d.customers.forEach(c => { %>
+  <tr><td><%= c.name %></td><td><%= c.email %></td><td class="num"><%= c.points %></td><td class="num"><%= c.redemptions %></td><td><%= c.joined %></td></tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

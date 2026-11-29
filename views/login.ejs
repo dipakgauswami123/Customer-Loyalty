@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<section class="narrow">
+  <h1>Sign in</h1>
+  <form method="post" action="/login" class="form">
+    <label>Email <input type="email" name="email" required autocomplete="email"></label>
+    <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="small">New here? <a href="/register">Create an account</a>. Factory owner? <a href="/admin/login">Owner sign in</a>.</p>
+</section>
+<%- include('partials/footer') %>

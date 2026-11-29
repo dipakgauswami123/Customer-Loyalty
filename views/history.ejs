@@ -1,0 +1,9 @@
+<%- include('partials/header') %>
+<h1>History</h1>
+<table>
+  <thead><tr><th>Date</th><th>What happened</th><th class="num">Points</th></tr></thead>
+  <% d.history.forEach(h => { %>
+  <tr><td><%= h.date %></td><td><%= h.what %></td><td class="num <%= h.pts < 0 ? 'neg' : 'pos' %>"><%= h.pts > 0 ? '+' : '' %><%= h.pts %></td></tr>
+  <% }) %>
+</table>
+<%- include('partials/footer') %>
