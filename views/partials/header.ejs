@@ -20,6 +20,6 @@
   %>
   <% links.forEach(l => { %><a href="<%= l[0] %>" class="<%= active === l[0] ? 'on' : '' %>"><%= l[1] %></a><% }) %>
   </nav>
-  <% if (area !== 'public') { %><a class="out" href="<%= area === 'admin' ? '/admin/login' : '/login' %>">Sign out</a><% } %>
+  <% if (area !== 'public') { %><a class="out" href="<%= area === 'admin' ? '/admin/logout' : '/logout' %>">Sign out</a><% } %>
 </header>
 <main>

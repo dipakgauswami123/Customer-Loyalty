@@ -1,6 +1,7 @@
 <%- include('../partials/header') %>
 <section class="narrow">
   <h1>Owner sign in</h1>
+  <% if (msg) { %><p class="notice <%= msg.ok ? 'ok' : 'bad' %>" role="status"><%= msg.text %></p><% } %>
   <form method="post" action="/admin/login" class="form">
     <label>Email <input type="email" name="email" required></label>
     <label>Password <input type="password" name="password" required></label>

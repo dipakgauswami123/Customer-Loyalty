@@ -2,7 +2,7 @@
 <h1>Overview</h1>
 <section class="strip4">
   <div><p class="big"><%= d.stats.issued.toLocaleString('en-IN') %></p><p class="small">Codes issued</p></div>
-  <div><p class="big"><%= d.stats.redeemed.toLocaleString('en-IN') %></p><p class="small">Codes redeemed (<%= Math.round(d.stats.redeemed / d.stats.issued * 100) %>%)</p></div>
+  <div><p class="big"><%= d.stats.redeemed.toLocaleString('en-IN') %></p><p class="small">Codes redeemed (<%= d.stats.issued ? Math.round(d.stats.redeemed / d.stats.issued * 100) : 0 %>%)</p></div>
   <div><p class="big"><%= d.stats.customers.toLocaleString('en-IN') %></p><p class="small">Customers</p></div>
   <div><p class="big neg"><%= d.stats.flagged %></p><p class="small">Open fraud flags</p></div>
 </section>
