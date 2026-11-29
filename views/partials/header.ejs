@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> | Boxback</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="<%= area %>">
+<header class="top">
+  <a class="brand" href="<%= area === 'admin' ? '/admin' : '/' %>">Boxback<% if (area === 'admin') { %><span class="tag">Owner</span><% } %></a>
+  <nav aria-label="Main">
+  <%
+    const links = area === 'admin'
+      ? [['/admin','Overview'],['/admin/batches','Code batches'],['/admin/rewards','Rewards'],['/admin/customers','Customers'],['/admin/flags','Fraud flags']]
+      : area === 'customer'
+      ? [['/dashboard','My points'],['/redeem','Enter code'],['/rewards','Rewards'],['/history','History']]
+      : [['/login','Sign in'],['/register','Create account']];
+  %>
+  <% links.forEach(l => { %><a href="<%= l[0] %>" class="<%= active === l[0] ? 'on' : '' %>"><%= l[1] %></a><% }) %>
+  </nav>
+  <% if (area !== 'public') { %><a class="out" href="<%= area === 'admin' ? '/admin/login' : '/login' %>">Sign out</a><% } %>
+</header>
+<main>

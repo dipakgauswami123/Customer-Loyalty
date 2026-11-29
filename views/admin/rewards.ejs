@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h1>Manage rewards</h1>
+<form method="post" action="/admin/rewards/add" class="form inline">
+  <label>Reward name <input type="text" name="name" required></label>
+  <label>Points <input type="number" name="cost" min="1" required></label>
+  <label>Stock <input type="number" name="stock" min="0" required></label>
+  <button class="btn" type="submit">Add reward</button>
+</form>
+<table>
+  <thead><tr><th>Reward</th><th class="num">Points</th><th class="num">Stock</th><th>Status</th><th></th></tr></thead>
+  <% d.rewards.forEach(r => { %>
+  <tr><td><%= r.name %></td><td class="num"><%= r.cost %></td><td class="num"><%= r.stock %></td><td><%= r.active ? 'Visible' : 'Hidden' %></td><td><a href="#">Edit</a> <a href="#"><%= r.active ? 'Hide' : 'Show' %></a></td></tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

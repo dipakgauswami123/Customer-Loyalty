@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<h1>Fraud flags</h1>
+<table>
+  <thead><tr><th>When</th><th>Who</th><th>What we saw</th><th>Level</th><th></th></tr></thead>
+  <% d.flags.forEach(f => { %>
+  <tr><td><%= f.when %></td><td><%= f.who %></td><td><%= f.reason %></td><td class="<%= f.level === 'High' ? 'neg' : '' %>"><%= f.level %></td><td><a href="#">Block</a> <a href="#">Dismiss</a></td></tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

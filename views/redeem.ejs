@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="narrow">
+  <h1>Enter your code</h1>
+  <p class="lead">Find the code inside the box, under the flap. Dashes are optional.</p>
+  <% if (msg) { %><p class="notice <%= msg.ok ? 'ok' : 'bad' %>" role="status"><%= msg.text %></p><% } %>
+  <form method="post" action="/redeem" class="form">
+    <div class="stamp">
+      <label for="code">Box code</label>
+      <input id="code" name="code" class="codefield" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" autocomplete="off" required>
+    </div>
+    <button class="btn" type="submit">Redeem code</button>
+  </form>
+  <p class="small">Each code works once. Too many wrong tries will lock this form for a short time.</p>
+</section>
+<%- include('partials/footer') %>

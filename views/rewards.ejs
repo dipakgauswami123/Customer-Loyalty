@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h1>Rewards</h1>
+<p class="lead">You have <strong><%= d.customer.points %> points</strong>.</p>
+<ul class="grid">
+  <% d.rewards.filter(r => r.active).forEach(r => { const can = d.customer.points >= r.cost; %>
+  <li class="item">
+    <h3><%= r.name %></h3>
+    <p class="cost"><%= r.cost %> points</p>
+    <p class="small"><%= r.stock %> left</p>
+    <button class="btn <%= can ? '' : 'ghost' %>" <%= can ? '' : 'disabled' %>><%= can ? 'Claim reward' : 'Need ' + (r.cost - d.customer.points) + ' more' %></button>
+  </li>
+  <% }) %>
+</ul>
+<%- include('partials/footer') %>

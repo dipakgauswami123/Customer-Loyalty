@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<h1>Overview</h1>
+<section class="strip4">
+  <div><p class="big"><%= d.stats.issued.toLocaleString('en-IN') %></p><p class="small">Codes issued</p></div>
+  <div><p class="big"><%= d.stats.redeemed.toLocaleString('en-IN') %></p><p class="small">Codes redeemed (<%= Math.round(d.stats.redeemed / d.stats.issued * 100) %>%)</p></div>
+  <div><p class="big"><%= d.stats.customers.toLocaleString('en-IN') %></p><p class="small">Customers</p></div>
+  <div><p class="big neg"><%= d.stats.flagged %></p><p class="small">Open fraud flags</p></div>
+</section>
+<h2>Latest redemption attempts</h2>
+<table>
+  <thead><tr><th>Time</th><th>Customer</th><th>Product</th><th>Result</th></tr></thead>
+  <% d.recent.forEach(r => { %>
+  <tr><td><%= r.time %></td><td><%= r.customer %></td><td><%= r.product %></td><td class="<%= r.result === 'Accepted' ? 'pos' : 'neg' %>"><%= r.result %></td></tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

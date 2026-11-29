@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<h1>Hi, <%= d.customer.name.split(' ')[0] %></h1>
+<section class="points">
+  <p class="big"><%= d.customer.points %> <span>points</span></p>
+  <% const pct = Math.min(100, Math.round(d.customer.points / d.customer.nextAt * 100)); %>
+  <div class="bar" role="progressbar" aria-valuenow="<%= pct %>" aria-valuemin="0" aria-valuemax="100"><i style="width:<%= pct %>%"></i></div>
+  <p class="small"><%= d.customer.nextAt - d.customer.points %> more points for <%= d.customer.nextName %>.</p>
+  <p><a class="btn" href="/redeem">Enter a code</a></p>
+</section>
+<section>
+  <h2>Recent activity</h2>
+  <table>
+    <% d.history.slice(0, 3).forEach(h => { %>
+    <tr><td><%= h.date %></td><td><%= h.what %></td><td class="num <%= h.pts < 0 ? 'neg' : 'pos' %>"><%= h.pts > 0 ? '+' : '' %><%= h.pts %></td></tr>
+    <% }) %>
+  </table>
+  <p><a href="/history">See all activity</a></p>
+</section>
+<%- include('partials/footer') %>
