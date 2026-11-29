@@ -54,4 +54,6 @@ th{border-bottom:2px solid var(--ink)}
 .strip4{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:1rem 0 1.5rem}
 .strip4>div{padding:1rem 1rem 1rem 0}.strip4>div+div{padding-left:1rem;border-left:1px solid var(--line)}
 .foot{text-align:center;padding:1.5rem;color:var(--mute);font-size:.85rem}
+.inline-action{display:inline}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer;margin-left:.5rem}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.strip4{grid-template-columns:1fr 1fr}.strip4>div:nth-child(3){border-left:0;padding-left:0}main{overflow-x:auto}}

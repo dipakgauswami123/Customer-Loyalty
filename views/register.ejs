@@ -1,6 +1,7 @@
 <%- include('partials/header') %>
 <section class="narrow">
   <h1>Create account</h1>
+  <% if (msg) { %><p class="notice <%= msg.ok ? 'ok' : 'bad' %>" role="status"><%= msg.text %></p><% } %>
   <form method="post" action="/register" class="form">
     <label>Full name <input type="text" name="name" required autocomplete="name"></label>
     <label>Email <input type="email" name="email" required autocomplete="email"></label>

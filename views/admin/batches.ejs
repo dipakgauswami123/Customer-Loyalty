@@ -1,15 +1,16 @@
 <%- include('../partials/header') %>
 <h1>Code batches</h1>
+<% if (msg) { %><p class="notice <%= msg.ok ? 'ok' : 'bad' %>" role="status"><%= msg.text %></p><% } %>
 <form method="post" action="/admin/batches/new" class="form inline">
-  <label>Product <select name="product"><option>Classic Biscuits 400g</option><option>Masala Crackers 250g</option></select></label>
-  <label>Number of codes <input type="number" name="qty" min="100" step="100" value="1000" required></label>
+  <label>Product <select name="product"><% d.products.forEach(p => { %><option><%= p %></option><% }) %></select></label>
+  <label>Number of codes <input type="number" name="qty" min="100" max="50000" step="100" value="1000" required></label>
   <button class="btn" type="submit">Generate batch</button>
 </form>
 <table>
   <thead><tr><th>Batch</th><th>Product</th><th class="num">Codes</th><th class="num">Redeemed</th><th>Status</th><th>Created</th><th></th></tr></thead>
   <% d.batches.forEach(b => { %>
   <tr><td><%= b.id %></td><td><%= b.product %></td><td class="num"><%= b.qty.toLocaleString('en-IN') %></td><td class="num"><%= b.redeemed.toLocaleString('en-IN') %></td><td><%= b.status %></td><td><%= b.created %></td>
-  <td><a href="#">Export CSV</a> <% if (b.status === 'Active') { %><a href="#">Deactivate</a><% } else if (b.status === 'Not yet shipped') { %><a href="#">Activate</a><% } %></td></tr>
+  <td><a href="/admin/batches/<%= b.id %>/export">Export CSV</a><% if (b.status === 'Active') { %> <form method="post" action="/admin/batches/<%= b.id %>/status" class="inline-action"><button type="submit" class="linkbtn">Deactivate</button></form><% } else if (b.status === 'Not yet shipped') { %> <form method="post" action="/admin/batches/<%= b.id %>/status" class="inline-action"><button type="submit" class="linkbtn">Activate</button></form><% } %></td></tr>
   <% }) %>
 </table>
 <p class="small">New batches stay inactive until you mark them as shipped, so printed codes are useless before then.</p>
