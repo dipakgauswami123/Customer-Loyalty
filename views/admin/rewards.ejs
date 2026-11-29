@@ -1,15 +1,26 @@
 <%- include('../partials/header') %>
 <h1>Manage rewards</h1>
+<% if (msg) { %><p class="notice <%= msg.ok ? 'ok' : 'bad' %>" role="status"><%= msg.text %></p><% } %>
+<% if (editReward) { %>
+<form method="post" action="/admin/rewards/<%= editReward.id %>/edit" class="form inline">
+  <label>Reward name <input type="text" name="name" value="<%= editReward.name %>" required></label>
+  <label>Points <input type="number" name="cost" min="1" value="<%= editReward.cost %>" required></label>
+  <label>Stock <input type="number" name="stock" min="0" value="<%= editReward.stock %>" required></label>
+  <button class="btn" type="submit">Save changes</button>
+  <a class="btn ghost" href="/admin/rewards">Cancel</a>
+</form>
+<% } else { %>
 <form method="post" action="/admin/rewards/add" class="form inline">
   <label>Reward name <input type="text" name="name" required></label>
   <label>Points <input type="number" name="cost" min="1" required></label>
   <label>Stock <input type="number" name="stock" min="0" required></label>
   <button class="btn" type="submit">Add reward</button>
 </form>
+<% } %>
 <table>
   <thead><tr><th>Reward</th><th class="num">Points</th><th class="num">Stock</th><th>Status</th><th></th></tr></thead>
   <% d.rewards.forEach(r => { %>
-  <tr><td><%= r.name %></td><td class="num"><%= r.cost %></td><td class="num"><%= r.stock %></td><td><%= r.active ? 'Visible' : 'Hidden' %></td><td><a href="#">Edit</a> <a href="#"><%= r.active ? 'Hide' : 'Show' %></a></td></tr>
+  <tr><td><%= r.name %></td><td class="num"><%= r.cost %></td><td class="num"><%= r.stock %></td><td><%= r.active ? 'Visible' : 'Hidden' %></td><td><a href="/admin/rewards?edit=<%= r.id %>">Edit</a> <form method="post" action="/admin/rewards/<%= r.id %>/toggle" class="inline-action"><button type="submit" class="linkbtn"><%= r.active ? 'Hide' : 'Show' %></button></form></td></tr>
   <% }) %>
 </table>
 <%- include('../partials/footer') %>

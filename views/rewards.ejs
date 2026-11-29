@@ -1,13 +1,19 @@
 <%- include('partials/header') %>
 <h1>Rewards</h1>
+<% if (msg) { %><p class="notice <%= msg.ok ? 'ok' : 'bad' %>" role="status"><%= msg.text %></p><% } %>
 <p class="lead">You have <strong><%= d.customer.points %> points</strong>.</p>
 <ul class="grid">
-  <% d.rewards.filter(r => r.active).forEach(r => { const can = d.customer.points >= r.cost; %>
+  <% d.rewards.filter(r => r.active).forEach(r => { const can = r.stock > 0 && d.customer.points >= r.cost; %>
   <li class="item">
     <h3><%= r.name %></h3>
     <p class="cost"><%= r.cost %> points</p>
     <p class="small"><%= r.stock %> left</p>
-    <button class="btn <%= can ? '' : 'ghost' %>" <%= can ? '' : 'disabled' %>><%= can ? 'Claim reward' : 'Need ' + (r.cost - d.customer.points) + ' more' %></button>
+    <form method="post" action="/rewards/claim">
+      <input type="hidden" name="rewardId" value="<%= r.id %>">
+      <button type="submit" class="btn <%= can ? '' : 'ghost' %>" <%= can ? '' : 'disabled' %>>
+        <%= r.stock <= 0 ? 'Out of stock' : can ? 'Claim reward' : 'Need ' + (r.cost - d.customer.points) + ' more' %>
+      </button>
+    </form>
   </li>
   <% }) %>
 </ul>
